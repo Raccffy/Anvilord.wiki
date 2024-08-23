@@ -10,11 +10,15 @@ Input world folder. It must contain region, entities or poi folders in order to 
 
 Output ZIP file.
 
+### `--verbose (-v)`
+
+Enables debug messages. Enables file paths printing while packaging (non-)region files, real-time display of current chunk and time elapsed doing region squashing.
+
 ## General
 
 ### `--disable-quick-compression`
 
-This disables skipping chunks, that have allocated one section (4 KiB) in region file. By default, Anvilord skips these fragments to squash worlds quicker.
+Disables skipping chunks, that have allocated one section (4 KiB) in region file. By default, Anvilord skips these fragments to squash worlds quicker.
 
 Useful, if world is going to be packaged into an archive.
 
@@ -23,6 +27,10 @@ Useful, if world is going to be packaged into an archive.
 Before region squashing begins, Anvilord checks region files for any errors. This is done to prevent time loss due to corrupted chunks/possible errors in the actual compression process.
 
 If you're brave enough, you can disable this check.
+
+### `--disable-datetime-preservation`
+
+Disables modified date and time preservation.
 
 ## Compression
 
