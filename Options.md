@@ -14,6 +14,10 @@ Output ZIP file.
 
 Enables debug messages. Enables file paths printing while packaging (non-)region files, real-time display of current chunk and time elapsed doing region squashing.
 
+### `--version`
+
+Prints program's version and exits.
+
 ## General
 
 ### `--disable-quick-compression`
@@ -31,6 +35,14 @@ If you're brave enough, you can disable this check.
 ### `--disable-datetime-preservation`
 
 Disables modified date and time preservation.
+
+### `--disable-gzip-data-recompression`
+
+Disables recompression of GZip data, such as level data, maps, scoreboards.
+
+### `--disable-json-data-minification`
+
+Disables JSON data minification, such as player's advancements.
 
 ## Compression
 
@@ -52,11 +64,15 @@ Chooses compression level for Python's compression tools. By default it uses 9, 
 
 Note, that you can't set zero compression level, because it will result in uncompressed data.
 
-### `--zopfli-chunk (-z)`
+### `--zopfli-chunk`
 
 Use [Zopfli](https://en.wikipedia.org/wiki/Zopfli) to compress chunks. This library achieves higher compression ratios at the cost of being brutally slower.
 
 Enable this option if you want to fight for every saved byte.
+
+### `--zopfli-gzip`
+
+Use Zopfli to compress GZip data. This affects only GZip-compressed files, not region squashing.
 
 ### `--zopfli-output`
 
